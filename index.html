@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Rewards UI</title>
+    <style>
+        /* CSS STYLES */
+        body {
+            background-color: #050614;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #ff5e00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .instruction {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .instruction span {
+            color: #ff5e00;
+            font-weight: bold;
+        }
+
+        /* The 3-column grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .item {
+            background: #12132b;
+            border-radius: 10px;
+            padding: 4px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+            /* Default bottom accent color */
+            border-bottom: 4px solid #7a2afc; 
+        }
+
+        /* Different rarity colors */
+        .item.gold { border-bottom-color: #ffcc00; }
+        .item.blue { border-bottom-color: #00ccff; }
+
+        .item img {
+            width: 100%;
+            display: block;
+            border-radius: 6px;
+        }
+
+        /* Selection effect from the screenshot */
+        .item.active {
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* The "Claim Now" Button */
+        .claim-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, #ff4800, #ff8000);
+            color: white;
+            text-decoration: none;
+            padding: 18px 0;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 18px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 20px rgba(255, 72, 0, 0.4);
+        }
+
+        .claim-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Free Fire Rewards</h2>
+        <p class="instruction">Ek item choose karo, phir <span>CLAIM NOW</span> press karo</p>
+
+        <div class="grid">
+            <div class="item active gold">
+                <img src="/New Project 68 [F23F683].png" alt="Reward">
+            </div>
+            
+            <div class="item">
+                <img src="/New Project 68 [F23F683].png" alt="Reward">
+            </div>
+
+            <div class="item">
+                <img src="/New Project 68 [F23F683].png" alt="Reward">
+            </div>
+
+            <div class="item blue">
+                <img src="/New Project 68 [F23F683].png" alt="Reward">
+            </div>
+
+            <div class="item gold">
+                <img src="/New Project 68 [F23F683].png" alt="Reward">
+            </div>
+
+            <div class="item">
+                <img src="/New Project 68 [F23F683].png" alt="Reward">
+            </div>
+        </div>
+
+        <a href="/bb.html" class="claim-btn">Claim Now</a>
+    </div>
+
+    <script>
+        // Simple script to toggle selection
+        const items = document.querySelectorAll('.item');
+        items.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all
+                items.forEach(i => i.classList.remove('active'));
+                // Add to clicked one
+                item.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
